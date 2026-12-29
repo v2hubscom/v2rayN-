@@ -1,0 +1,110 @@
+<Window
+    x:Class="v2rayN.Desktop.Views.NodeSearchWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    Title="{x:Static resx:ResUI.NodeSearchTitle}"
+    Width="800"
+    Height="600"
+    MinWidth="600"
+    MinHeight="400"
+    x:DataType="vms:NodeSearchViewModel"
+    ShowInTaskbar="False"
+    WindowStartupLocation="CenterOwner"
+    mc:Ignorable="d">
+    <Grid Margin="16" RowDefinitions="Auto,*,Auto,Auto">
+
+        <!-- 顶部说明 -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,8">
+            <TextBlock
+                FontSize="14"
+                FontWeight="Bold"
+                Text="{x:Static resx:ResUI.NodeSearchHeading}" />
+            <TextBlock
+                Margin="0,4,0,0"
+                Foreground="Gray"
+                Text="{x:Static resx:ResUI.NodeSearchDescription}"
+                TextWrapping="Wrap" />
+        </StackPanel>
+
+        <!-- 日志输出区域 -->
+        <Border
+            Grid.Row="1"
+            BorderBrush="Gray"
+            BorderThickness="1"
+            CornerRadius="4">
+            <TextBox
+                x:Name="txtLog"
+                Background="#1E1E1E"
+                FontFamily="Consolas"
+                FontSize="12"
+                Foreground="#CCCCCC"
+                IsReadOnly="True"
+                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                TextWrapping="Wrap" />
+        </Border>
+
+        <!-- 状态栏 -->
+        <Grid
+            Grid.Row="2"
+            Margin="0,8,0,8"
+            ColumnDefinitions="Auto,*,Auto,Auto">
+            <TextBlock
+                VerticalAlignment="Center"
+                FontSize="12"
+                Foreground="Gray"
+                Text="{x:Static resx:ResUI.NodeSearchStatus}" />
+            <TextBlock
+                x:Name="txtStatus"
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                FontSize="12"
+                FontWeight="Bold"
+                TextWrapping="Wrap" />
+            <TextBlock
+                Grid.Column="2"
+                Margin="16,0,0,0"
+                VerticalAlignment="Center"
+                FontSize="12"
+                Foreground="Gray"
+                Text="{x:Static resx:ResUI.NodeSearchFound}" />
+            <TextBlock
+                x:Name="txtFoundCount"
+                Grid.Column="3"
+                VerticalAlignment="Center"
+                FontSize="12"
+                FontWeight="Bold"
+                Foreground="Green" />
+        </Grid>
+
+        <!-- 按钮区域 -->
+        <StackPanel
+            Grid.Row="3"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal"
+            Spacing="8">
+            <Button
+                x:Name="btnStart"
+                MinWidth="120"
+                Content="{x:Static resx:ResUI.NodeSearchStart}" />
+            <Button
+                x:Name="btnStop"
+                MinWidth="100"
+                Content="{x:Static resx:ResUI.NodeSearchStop}"
+                IsEnabled="False" />
+            <Button
+                x:Name="btnImport"
+                MinWidth="140"
+                Content="{x:Static resx:ResUI.NodeSearchImport}"
+                IsEnabled="False" />
+            <Button
+                x:Name="btnClose"
+                MinWidth="80"
+                Content="{x:Static resx:ResUI.NodeSearchClose}" />
+        </StackPanel>
+    </Grid>
+</Window>

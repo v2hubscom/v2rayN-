@@ -1,0 +1,22 @@
+<Project>
+    <PropertyGroup Condition="'$(MSBuildProjectName)' == 'v2rayN+' Or '$(MSBuildProjectName)' == 'v2rayN+.Desktop'">
+        <BrandedAppHostName>v2rayN+.exe</BrandedAppHostName>
+    </PropertyGroup>
+
+    <Target Name="CopyBrandedAppHost" AfterTargets="CopyFilesToOutputDirectory"
+            Condition="'$(BrandedAppHostName)' != '' And '$(UseAppHost)' == 'true' And '$(_NativeExecutableExtension)' == '.exe'">
+        <Copy SourceFiles="$(TargetDir)$(AssemblyName).exe"
+              DestinationFiles="$(TargetDir)$(BrandedAppHostName)"
+              SkipUnchangedFiles="true" />
+        <ItemGroup>
+            <FileWrites Include="$(TargetDir)$(BrandedAppHostName)" />
+        </ItemGroup>
+    </Target>
+
+    <Target Name="PublishBrandedAppHost" AfterTargets="Publish"
+            Condition="'$(BrandedAppHostName)' != '' And '$(UseAppHost)' == 'true' And '$(_NativeExecutableExtension)' == '.exe'">
+        <Copy SourceFiles="$(PublishDir)$(AssemblyName).exe"
+              DestinationFiles="$(PublishDir)$(BrandedAppHostName)"
+              SkipUnchangedFiles="true" />
+    </Target>
+</Project>
